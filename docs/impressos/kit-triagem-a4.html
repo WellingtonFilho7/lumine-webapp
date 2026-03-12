@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumine - Kit Triagem A4</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      :root {
+        --text: #111827;
+        --muted: #4b5563;
+        --line: #d1d5db;
+        --strong: #111827;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: #f3f4f6;
+      }
+
+      .screen-actions {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #0f172a;
+        color: #fff;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+
+      .screen-actions strong {
+        font-size: 15px;
+      }
+
+      .screen-actions code {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      .sheet {
+        width: 210mm;
+        min-height: 273mm;
+        margin: 12px auto;
+        background: #fff;
+        padding: 0;
+        border: 1px solid #e5e7eb;
+        page-break-after: always;
+      }
+
+      .sheet:last-of-type {
+        page-break-after: auto;
+      }
+
+      .page {
+        padding: 10mm;
+      }
+
+      .header {
+        border-bottom: 2px solid var(--strong);
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.25;
+        letter-spacing: 0.2px;
+      }
+
+      .subtitle {
+        margin: 4px 0 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .meta-row {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr 1fr;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+
+      .meta-cell {
+        border: 1px solid var(--line);
+        padding: 6px;
+        min-height: 42px;
+        font-size: 12px;
+      }
+
+      .section {
+        margin-bottom: 10px;
+      }
+
+      .section h2 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .grid-2,
+      .grid-3 {
+        display: grid;
+        gap: 8px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .field {
+        border: 1px solid var(--line);
+        min-height: 36px;
+        padding: 6px;
+      }
+
+      .label {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .value-line {
+        height: 15px;
+        border-bottom: 1px solid #9ca3af;
+      }
+
+      .value-lines-3 {
+        height: 56px;
+        border: 1px solid #9ca3af;
+        background:
+          linear-gradient(to bottom, transparent 17px, #d1d5db 17px, #d1d5db 18px, transparent 18px),
+          linear-gradient(to bottom, transparent 36px, #d1d5db 36px, #d1d5db 37px, transparent 37px);
+      }
+
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        border: 1px solid var(--line);
+        padding: 8px;
+        min-height: 36px;
+      }
+
+      .check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .box {
+        width: 12px;
+        height: 12px;
+        border: 1px solid #111827;
+        display: inline-block;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+
+      .table th,
+      .table td {
+        border: 1px solid #9ca3af;
+        padding: 4px 6px;
+        text-align: left;
+        height: 24px;
+        vertical-align: middle;
+      }
+
+      .table th {
+        background: #f3f4f6;
+        font-weight: 700;
+      }
+
+      .sign-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .note {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      ul.compact {
+        margin: 6px 0 0 16px;
+        padding: 0;
+        font-size: 12px;
+      }
+
+      ul.compact li {
+        margin: 4px 0;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .screen-actions {
+          display: none;
+        }
+
+        .sheet {
+          margin: 0;
+          border: none;
+          width: auto;
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen-actions">
+      <strong>Kit Triagem A4 (Lumine)</strong> — Pronto para imprimir.
+      Use <code>Ctrl/Cmd + P</code>, papel <strong>A4</strong>, escala <strong>100%</strong>, margens padrão.
+    </div>
+
+    <section class="sheet">
+      <div class="page">
+        <header class="header">
+          <h1 class="title">INSTITUTO LUMINE — FICHA DE TRIAGEM (CONTINGÊNCIA OFFLINE)</h1>
+          <p class="subtitle">Correspondente ao fluxo atual de triagem enxuta do app (cadastro inicial em status “em triagem”).</p>
+        </header>
+
+        <div class="meta-row">
+          <div class="meta-cell"><span class="label">Protocolo</span><div class="value-line"></div></div>
+          <div class="meta-cell"><span class="label">Data</span><div class="value-line"></div></div>
+          <div class="meta-cell"><span class="label">Hora</span><div class="value-line"></div></div>
+          <div class="meta-cell"><span class="label">Entrevistador(a)</span><div class="value-line"></div></div>
+        </div>
+
+        <div class="section">
+          <h2>Dados da criança</h2>
+          <div class="grid-2">
+            <div class="field"><span class="label">Nome completo *</span><div class="value-line"></div></div>
+            <div class="field"><span class="label">Data de nascimento *</span><div class="value-line"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Responsável</h2>
+          <div class="grid-2">
+            <div class="field"><span class="label">Nome do responsável principal *</span><div class="value-line"></div></div>
+            <div class="field"><span class="label">Telefone (WhatsApp) * — formato (DD) 99999-9999</span><div class="value-line"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Contexto</h2>
+          <div class="grid-2">
+            <div class="field"><span class="label">Bairro/Comunidade *</span><div class="value-line"></div></div>
+            <div class="field"><span class="label">Escola *</span><div class="value-line"></div></div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <span class="label">Turno escolar *</span>
+            <div class="checks">
+              <span class="check"><span class="box"></span>Manhã</span>
+              <span class="check"><span class="box"></span>Tarde</span>
+              <span class="check"><span class="box"></span>Integral</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Triagem (interno)</h2>
+          <div class="field">
+            <span class="label">Prioridade (opcional)</span>
+            <div class="checks">
+              <span class="check"><span class="box"></span>Alta</span>
+              <span class="check"><span class="box"></span>Média</span>
+              <span class="check"><span class="box"></span>Baixa</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <span class="label">Observações da triagem (opcional)</span>
+            <div class="value-lines-3"></div>
+          </div>
+        </div>
+
+        <div class="sign-grid">
+          <div class="field"><span class="label">Assinatura entrevistador(a)</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Assinatura responsável (opcional)</span><div class="value-line"></div></div>
+        </div>
+
+        <p class="note" style="margin-top:10px;">
+          Status inicial ao digitar no app: <strong>em triagem</strong>. Mudanças para aprovado/lista de espera/recusado podem ser feitas depois na ficha da criança.
+        </p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <div class="page">
+        <header class="header">
+          <h1 class="title">INSTITUTO LUMINE — TERMO DE CIÊNCIA E AUTORIZAÇÃO DE CONTATO</h1>
+          <p class="subtitle">Documento de apoio para contingência offline durante triagem.</p>
+        </header>
+
+        <div class="field" style="min-height:120px;">
+          <span class="label">Declaração</span>
+          <p style="margin:0; font-size:12px; line-height:1.5;">
+            Eu, ________________________________________________________, responsável por
+            ________________________________________________________, declaro que as informações
+            fornecidas na triagem são verdadeiras e autorizo contato da equipe do Instituto Lumine por
+            telefone/WhatsApp para retorno sobre o processo.
+          </p>
+          <p style="margin:8px 0 0; font-size:12px; line-height:1.5;">
+            Estou ciente de que, em caso de continuidade para matrícula, poderão ser solicitadas
+            informações complementares e documentos.
+          </p>
+        </div>
+
+        <div class="section" style="margin-top:10px;">
+          <div class="checks">
+            <span class="check"><span class="box"></span>AUTORIZO contato por telefone/WhatsApp.</span>
+            <span class="check"><span class="box"></span>NÃO autorizo contato por telefone/WhatsApp.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><span class="label">Telefone confirmado</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Documento (opcional)</span><div class="value-line"></div></div>
+        </div>
+
+        <div class="sign-grid" style="margin-top:16px;">
+          <div class="field"><span class="label">Data</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Nome do responsável</span><div class="value-line"></div></div>
+          <div class="field" style="grid-column:1 / span 2;"><span class="label">Assinatura do responsável</span><div class="value-line"></div></div>
+        </div>
+
+        <p class="note" style="margin-top:10px;">
+          Observação: este termo é opcional para contingência. O app atual não bloqueia triagem por ausência deste documento.
+        </p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <div class="page">
+        <header class="header">
+          <h1 class="title">INSTITUTO LUMINE — LISTA MESTRE DO DIA (TRIAGEM)</h1>
+          <p class="subtitle">Controle rápido para conferência e posterior digitação no sistema.</p>
+        </header>
+
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="field"><span class="label">Data</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Equipe/Responsável</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Local</span><div class="value-line"></div></div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:5%;">#</th>
+              <th style="width:12%;">Protocolo</th>
+              <th style="width:26%;">Nome da criança</th>
+              <th style="width:19%;">Responsável</th>
+              <th style="width:14%;">Telefone</th>
+              <th style="width:12%;">Bairro</th>
+              <th style="width:12%;">Digitado no app</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>2</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>3</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>4</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>5</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>6</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>7</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>8</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>9</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>10</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>11</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>12</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>13</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>14</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>15</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>16</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>17</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>18</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>19</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+            <tr><td>20</td><td>TRI-</td><td></td><td></td><td></td><td></td><td>( ) Sim ( ) Não</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <div class="page">
+        <header class="header">
+          <h1 class="title">CHECKLIST PÓS-CONTINGÊNCIA — DIGITAÇÃO NO APP</h1>
+          <p class="subtitle">Para garantir que nenhuma ficha física fique sem lançamento digital.</p>
+        </header>
+
+        <div class="section">
+          <h2>Checklist operacional</h2>
+          <ul class="compact">
+            <li>( ) Conferi total de fichas físicas x total na Lista Mestre.</li>
+            <li>( ) Lancei no app em ordem de protocolo TRI-.</li>
+            <li>( ) Marquei “Digitado no app” na Lista Mestre.</li>
+            <li>( ) Revisei telefones no formato (DD) 99999-9999.</li>
+            <li>( ) Revisei dados obrigatórios da triagem: nome, nascimento, responsável, telefone, bairro, escola, turno.</li>
+            <li>( ) Revisei observações/prioridade quando houver.</li>
+            <li>( ) Arquivei fichas em pasta física da data.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="field"><span class="label">Responsável pela digitação</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Data</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Hora de início</span><div class="value-line"></div></div>
+          <div class="field"><span class="label">Hora de fim</span><div class="value-line"></div></div>
+        </div>
+
+        <div class="field" style="margin-top:10px; min-height:80px;">
+          <span class="label">Pendências encontradas / observações</span>
+          <div class="value-lines-3"></div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

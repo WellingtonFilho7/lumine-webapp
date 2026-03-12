@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha de Triagem A4 - Lumine</title>
+    <style>
+      @page { size: A4; margin: 12mm; }
+      body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111827; }
+      .page { min-height: 273mm; }
+      .header { border-bottom: 2px solid #111827; margin-bottom: 10px; padding-bottom: 8px; }
+      .title { margin: 0; font-size: 18px; }
+      .subtitle { margin: 4px 0 0; font-size: 12px; color: #4b5563; }
+      .meta { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
+      .field { border: 1px solid #d1d5db; min-height: 38px; padding: 6px; }
+      .label { display:block; font-size: 11px; color:#4b5563; margin-bottom: 2px; }
+      .line { height: 14px; border-bottom: 1px solid #9ca3af; }
+      .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom: 8px; }
+      .checks { border:1px solid #d1d5db; padding:8px; display:flex; gap:18px; flex-wrap:wrap; min-height:36px; }
+      .box { width:12px; height:12px; border:1px solid #111827; display:inline-block; margin-right:6px; vertical-align:-1px; }
+      .text3 { height:56px; border:1px solid #9ca3af; }
+      .section-title { margin: 10px 0 6px; font-size:13px; text-transform: uppercase; }
+      .signs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1 class="title">INSTITUTO LUMINE — FICHA DE TRIAGEM (CONTINGÊNCIA OFFLINE)</h1>
+        <p class="subtitle">Alinhada ao fluxo atual do app: status inicial sempre “em triagem”.</p>
+      </header>
+
+      <div class="meta">
+        <div class="field"><span class="label">Protocolo</span><div class="line"></div></div>
+        <div class="field"><span class="label">Data</span><div class="line"></div></div>
+        <div class="field"><span class="label">Hora</span><div class="line"></div></div>
+        <div class="field"><span class="label">Entrevistador(a)</span><div class="line"></div></div>
+      </div>
+
+      <h2 class="section-title">Dados da criança</h2>
+      <div class="grid2">
+        <div class="field"><span class="label">Nome completo *</span><div class="line"></div></div>
+        <div class="field"><span class="label">Data de nascimento *</span><div class="line"></div></div>
+      </div>
+
+      <h2 class="section-title">Responsável</h2>
+      <div class="grid2">
+        <div class="field"><span class="label">Nome do responsável principal *</span><div class="line"></div></div>
+        <div class="field"><span class="label">Telefone (WhatsApp) * — (DD) 99999-9999</span><div class="line"></div></div>
+      </div>
+
+      <h2 class="section-title">Contexto</h2>
+      <div class="grid2">
+        <div class="field"><span class="label">Bairro/Comunidade *</span><div class="line"></div></div>
+        <div class="field"><span class="label">Escola *</span><div class="line"></div></div>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <span class="label">Turno escolar *</span>
+        <div class="checks">
+          <span><span class="box"></span>Manhã</span>
+          <span><span class="box"></span>Tarde</span>
+          <span><span class="box"></span>Integral</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Triagem (interno)</h2>
+      <div class="field" style="margin-bottom:8px;">
+        <span class="label">Prioridade (opcional)</span>
+        <div class="checks">
+          <span><span class="box"></span>Alta</span>
+          <span><span class="box"></span>Média</span>
+          <span><span class="box"></span>Baixa</span>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Observações da triagem (opcional)</span>
+        <div class="text3"></div>
+      </div>
+
+      <div class="signs">
+        <div class="field"><span class="label">Assinatura entrevistador(a)</span><div class="line"></div></div>
+        <div class="field"><span class="label">Assinatura responsável (opcional)</span><div class="line"></div></div>
+      </div>
+    </main>
+  </body>
+</html>

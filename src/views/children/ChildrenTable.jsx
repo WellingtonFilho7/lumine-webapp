@@ -3,6 +3,7 @@ import { CheckCircle2, Clock3, LayoutGrid, List, Plus, Search, Users } from 'luc
 import ChildAvatar from '../../components/ui/ChildAvatar';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { cn } from '../../utils/cn';
+import { filterChildrenForMainList } from '../../utils/childData';
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'Todas' },
@@ -15,6 +16,7 @@ const STATUS_OPTIONS = [
   { value: 'desistente', label: 'Desistente' },
   { value: 'inativo', label: 'Inativo' },
 ];
+const ARCHIVED_FILTERS = new Set(['desistente', 'inativo']);
 
 function formatTableDate(value) {
   if (!value) return '-';
@@ -52,8 +54,19 @@ export default function ChildrenTable({
 }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState('table');
+  const [showArchived, setShowArchived] = useState(false);
 
-  const filtered = children.filter(child => {
+  const statusOptions = useMemo(() => {
+    if (showArchived) return STATUS_OPTIONS;
+    return STATUS_OPTIONS.filter(option => !ARCHIVED_FILTERS.has(option.value));
+  }, [showArchived]);
+
+  const listBase = useMemo(
+    () => filterChildrenForMainList(children, { includeArchived: showArchived }),
+    [children, showArchived]
+  );
+
+  const filtered = listBase.filter(child => {
     const matchesName = child.name?.toLowerCase().includes(searchTerm.toLowerCase());
     if (!matchesName) return false;
     if (statusFilter === 'all') return true;
@@ -127,7 +140,24 @@ export default function ChildrenTable({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {STATUS_OPTIONS.map(option => (
+        <button
+          type="button"
+          aria-pressed={showArchived}
+          onClick={() => {
+            const next = !showArchived;
+            setShowArchived(next);
+            if (!next && ARCHIVED_FILTERS.has(statusFilter)) {
+              setStatusFilter('all');
+            }
+          }}
+          className={cn(
+            'rounded-full px-3 py-1 text-xs font-semibold',
+            showArchived ? 'bg-gray-700 text-white' : 'bg-gray-100 text-gray-700'
+          )}
+        >
+          {showArchived ? 'Ocultar arquivados' : 'Mostrar arquivados'}
+        </button>
+        {statusOptions.map(option => (
           <button
             key={option.value}
             type="button"
@@ -356,12 +386,13 @@ export default function ChildrenTable({
                   <p className="text-pretty">
                     {searchTerm ? 'Nenhuma criança encontrada' : 'Nenhuma criança cadastrada'}
                   </p>
-                  {searchTerm || statusFilter !== 'all' ? (
+                  {searchTerm || statusFilter !== 'all' || showArchived ? (
                     <button
                       type="button"
                       onClick={() => {
                         setSearchTerm('');
                         setStatusFilter('all');
+                        setShowArchived(false);
                       }}
                       className="mt-4 w-full rounded-lg border border-gray-200 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
                     >

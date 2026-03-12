@@ -1,6 +1,8 @@
 import {
   getEnrollmentStatus,
   isMatriculated,
+  isArchivedChild,
+  filterChildrenForMainList,
   parseEnrollmentHistory,
   parseDocumentsReceived,
   parseParticipationDays,
@@ -19,6 +21,25 @@ describe('childData helpers', () => {
     expect(getEnrollmentStatus(null)).toBe('matriculado');
     expect(isMatriculated({ enrollmentStatus: 'matriculado' })).toBe(true);
     expect(isMatriculated({ enrollmentStatus: 'recusado' })).toBe(false);
+  });
+
+  test('treats inativo/desistente as archived and hides them from main list by default', () => {
+    expect(isArchivedChild({ enrollmentStatus: 'inativo' })).toBe(true);
+    expect(isArchivedChild({ enrollmentStatus: 'desistente' })).toBe(true);
+    expect(isArchivedChild({ enrollmentStatus: 'matriculado' })).toBe(false);
+
+    const children = [
+      { id: '1', enrollmentStatus: 'matriculado' },
+      { id: '2', enrollmentStatus: 'inativo' },
+      { id: '3', enrollmentStatus: 'desistente' },
+      { id: '4', enrollmentStatus: 'em_triagem' },
+    ];
+
+    const visibleDefault = filterChildrenForMainList(children);
+    const visibleWithArchived = filterChildrenForMainList(children, { includeArchived: true });
+
+    expect(visibleDefault.map(child => child.id)).toEqual(['1', '4']);
+    expect(visibleWithArchived.map(child => child.id)).toEqual(['1', '2', '3', '4']);
   });
 
   test('parses history/docs/participation safely', () => {

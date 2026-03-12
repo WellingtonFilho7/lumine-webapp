@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist Pós-Contingência A4 - Lumine</title>
+    <style>
+      @page { size: A4; margin: 12mm; }
+      body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111827; }
+      .header { border-bottom: 2px solid #111827; margin-bottom: 12px; padding-bottom: 8px; }
+      .title { margin: 0; font-size: 18px; }
+      .subtitle { margin: 4px 0 0; font-size: 12px; color: #4b5563; }
+      ul { margin: 0; padding-left: 18px; }
+      li { margin: 8px 0; font-size: 13px; }
+      .field { border:1px solid #d1d5db; min-height:40px; padding: 6px; margin-top: 8px; }
+      .label { display:block; font-size:11px; color:#4b5563; margin-bottom:2px; }
+      .line { height: 14px; border-bottom: 1px solid #9ca3af; }
+      .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+      .notes { height:80px; border:1px solid #9ca3af; }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="title">CHECKLIST PÓS-CONTINGÊNCIA — DIGITAÇÃO NO APP</h1>
+      <p class="subtitle">Garantia de que nenhuma triagem em papel fique sem lançamento no sistema.</p>
+    </header>
+
+    <ul>
+      <li>( ) Conferi total de fichas físicas x total na Lista Mestre.</li>
+      <li>( ) Lancei no app em ordem de protocolo TRI-.</li>
+      <li>( ) Marquei “Digitado no app” na Lista Mestre.</li>
+      <li>( ) Revisei telefone no formato (DD) 99999-9999.</li>
+      <li>( ) Revisei obrigatórios da triagem: nome, nascimento, responsável, telefone, bairro, escola, turno.</li>
+      <li>( ) Revisei observações e prioridade (quando houver).</li>
+      <li>( ) Arquivei fichas e termos da data.</li>
+    </ul>
+
+    <div class="grid2">
+      <div class="field"><span class="label">Responsável pela digitação</span><div class="line"></div></div>
+      <div class="field"><span class="label">Data</span><div class="line"></div></div>
+      <div class="field"><span class="label">Hora de início</span><div class="line"></div></div>
+      <div class="field"><span class="label">Hora de fim</span><div class="line"></div></div>
+    </div>
+
+    <div class="field">
+      <span class="label">Pendências encontradas / observações</span>
+      <div class="notes"></div>
+    </div>
+  </body>
+</html>
