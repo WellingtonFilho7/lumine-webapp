@@ -24,7 +24,9 @@
     "test": "vitest run",
     "test:api": "node --test lib/__tests__/*.test.js scripts/lib/__tests__/*.test.js",
     "backup:operational": "node scripts/export-operational-backup.js",
-    "ops:backup": "node scripts/ops-backup.js"
+    "ops:backup": "node scripts/ops-backup.js",
+    "backup:full": "node scripts/backup-full.js",
+    "restore:full": "node scripts/restore-full.js"
   },
   "engines": {
     "node": "24.x"

@@ -8,3 +8,10 @@ yarn-debug.log*
 yarn-error.log*
 .worktrees
 .vercel
+
+# Redundancia proposital: a ferramenta de backup ja recusa escrever dentro do
+# repositorio, mas um backup aqui conteria nome, telefone e endereco de
+# crianca -- e este repositorio e publico.
+lumine-backup-*/
+dados.json
+manifesto.json
